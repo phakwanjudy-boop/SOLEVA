@@ -1,0 +1,358 @@
+import { Member, Order, Product, Promotion } from '../types/store';
+
+export const HERO_IMAGE = '/src/assets/images/hero_soleva_apparel_1798423326176.jpg';
+
+export const STUDIO_IMAGE_PRESETS = [
+  {
+    label: 'Aero Runner Studio',
+    url: '/src/assets/images/shoe_runner_aero_1798423326196.jpg',
+  },
+  {
+    label: 'Court Classic Studio',
+    url: '/src/assets/images/shoe_court_classic_1798423324659.jpg',
+  },
+  {
+    label: 'Chelsea Boot Studio',
+    url: '/src/assets/images/shoe_chelsea_boot_1798423326946.jpg',
+  },
+  {
+    label: 'Minimal Loafer Studio',
+    url: '/src/assets/images/shoe_loafer_minimal_1798423327178.jpg',
+  },
+  {
+    label: 'Trail Hybrid Studio',
+    url: '/src/assets/images/shoe_trail_hybrid_1798423327551.jpg',
+  },
+  {
+    label: 'Editorial Lookbook',
+    url: '/src/assets/images/hero_soleva_apparel_1798423326176.jpg',
+  },
+];
+
+export const FREE_SHIPPING_THRESHOLD = 4000;
+export const STANDARD_SHIPPING_FEE = 120;
+
+export const INITIAL_PRODUCTS: Product[] = [
+  {
+    id: 'prod-1',
+    sku: 'SLV-SNK-001',
+    name: 'Aero Runner 01',
+    subtitle: 'สนีกเกอร์ตาข่ายน้ำหนักเบาสำหรับทุกลุคเมือง',
+    category: 'Sneakers',
+    price: 3890,
+    compareAtPrice: 4490,
+    stock: 24,
+    sizes: [38, 39, 40, 41, 42, 43, 44],
+    colorway: 'Chalk / Silver Mist',
+    material: 'Breathable Technical Mesh & Calfskin Trim',
+    description:
+      'ออกแบบมาให้เข้ากับกางเกงทรงหลวมและเสื้อเชิ้ตลำลอง พื้นชั้นกลางแบบ Dual-Density รองรับแรงกระแทกตลอดทั้งวัน น้ำหนักเพียง 265 กรัมต่อข้าง',
+    image: '/src/assets/images/shoe_runner_aero_1798423326196.jpg',
+    tag: 'Best Seller',
+    featured: true,
+    createdAt: '2026-09-10',
+  },
+  {
+    id: 'prod-2',
+    sku: 'SLV-SNK-002',
+    name: 'Court Classic Low',
+    subtitle: 'รองเท้าหนังลูกวัวสีขาวสไตล์มินิมอล',
+    category: 'Sneakers',
+    price: 4290,
+    stock: 18,
+    sizes: [36, 37, 38, 39, 40, 41, 42, 43],
+    colorway: 'Pure White / Slate Tab',
+    material: 'Full-Grain Italian Calfskin & Margom Cupsole',
+    description:
+      'ไอเท็มหลักของตู้เสื้อผ้า SOLEVA ตัดเย็บด้วยหนังฟูลเกรนผิวสัมผัสนุ่ม เย็บขอบพื้นรอบคันเพื่อความทนทาน แมตช์ได้ทั้งสูทลำลองและชุดเดนิม',
+    image: '/src/assets/images/shoe_court_classic_1798423324659.jpg',
+    tag: 'Essential',
+    featured: true,
+    createdAt: '2026-09-15',
+  },
+  {
+    id: 'prod-3',
+    sku: 'SLV-BOT-003',
+    name: 'Monolith Chelsea Boot',
+    subtitle: 'รองเท้าบูทหุ้มข้อหนังแท้พื้น Lug Sole',
+    category: 'Boots',
+    price: 6490,
+    compareAtPrice: 7200,
+    stock: 9,
+    sizes: [38, 39, 40, 41, 42, 43, 44],
+    colorway: 'Matte Obsidian',
+    material: 'Smooth Matte Calfskin & Vulcanized Lug Sole',
+    description:
+      'บูททรงสถาปัตยกรรมที่ปรับสัดส่วนข้อเท้าให้เรียวกระชับ เสริมพื้นยางหนา 3.5 ซม. ให้ลุคเท่ร่วมสมัยเมื่อใส่คู่กับโค้ทหรือกางเกงขากว้าง',
+    image: '/src/assets/images/shoe_chelsea_boot_1798423326946.jpg',
+    tag: 'Limited Run',
+    featured: true,
+    createdAt: '2026-10-02',
+  },
+  {
+    id: 'prod-4',
+    sku: 'SLV-LOF-004',
+    name: 'Atelier Penny Loafer',
+    subtitle: 'โลฟเฟอร์หนังขัดเงาพื้นหนาแบบโมเดิร์น',
+    category: 'Loafers',
+    price: 4990,
+    stock: 14,
+    sizes: [37, 38, 39, 40, 41, 42, 43],
+    colorway: 'Charcoal Black',
+    material: 'Brushed Cow Leather & Leather Lining',
+    description:
+      'ตีความรองเท้าโลฟเฟอร์คลาสสิกใหม่ด้วยพื้นยางร่องลึก ซับในด้วยหนังแท้ระบายอากาศได้ดี ให้ความสุภาพแบบไม่เป็นทางการเกินไปในทุกวันทำงาน',
+    image: '/src/assets/images/shoe_loafer_minimal_1798423327178.jpg',
+    featured: true,
+    createdAt: '2026-10-18',
+  },
+  {
+    id: 'prod-5',
+    sku: 'SLV-TRL-005',
+    name: 'Ridge Trail Hybrid',
+    subtitle: 'รองเท้าหนังกลับผสมริปสตอปสำหรับสายลุยเมือง',
+    category: 'Trail',
+    price: 4690,
+    stock: 6,
+    sizes: [39, 40, 41, 42, 43, 44],
+    colorway: 'Sage Slate / Stone',
+    material: 'Water-Repellent Suede & Ripstop Nylon',
+    description:
+      'ผสานฟังก์ชันรองเท้าเดินป่าเข้ากับโทนสีเอิร์ธโทนแบบเออร์บัน เคลือบกันละอองน้ำ พร้อมดอกยางยึดเกาะสูงสำหรับการเดินทางทั้งในเมืองและต่างจังหวัด',
+    image: '/src/assets/images/shoe_trail_hybrid_1798423327551.jpg',
+    tag: 'Low Stock',
+    featured: true,
+    createdAt: '2026-11-05',
+  },
+  {
+    id: 'prod-6',
+    sku: 'SLV-SNK-006',
+    name: 'Gallery Court Two-Tone',
+    subtitle: 'สนีกเกอร์หนังสีทูโทนคอลเลกชันเครื่องแต่งกาย',
+    category: 'Sneakers',
+    price: 4590,
+    stock: 12,
+    sizes: [37, 38, 39, 40, 41, 42, 43],
+    colorway: 'Chalk / Graphite',
+    material: 'Grain Leather & Suede Paneling',
+    description:
+      'รุ่นเด่นจากแคมเปญเครื่องแต่งกายประจำฤดูกาล ตัดต่อหนังสีขาวนวลกับเฉดเทากราไฟต์ ออกแบบให้สอดรับกับเส้นสายกางเกงเทเลอร์และโอเวอร์โค้ท',
+    image: '/src/assets/images/hero_soleva_apparel_1798423326176.jpg',
+    imagePosition: 'object-[56%_88%]',
+    tag: 'Lookbook Pick',
+    featured: true,
+    createdAt: '2026-11-22',
+  },
+];
+
+export const INITIAL_MEMBERS: Member[] = [
+  {
+    id: 'mem-admin',
+    name: 'ผู้ดูแลระบบ SOLEVA',
+    email: 'admin@soleva.co.th',
+    password: 'admin',
+    phone: '02-888-9090',
+    address: '99/1 อาคาร SOLEVA Studio ถนนสุขุมวิท 49 แขวงคลองตันเหนือ เขตวัฒนา กรุงเทพฯ',
+    postalCode: '10110',
+    role: 'admin',
+    status: 'active',
+    joinedAt: '2026-01-12',
+  },
+  {
+    id: 'mem-1',
+    name: 'ณัฐพงศ์ วรางกูร',
+    email: 'nattapong@mail.com',
+    password: 'password',
+    phone: '081-442-8891',
+    address: '45/12 ซอยอารีย์ 4 ถนนพหลโยธิน แขวงพญาไท เขตพญาไท กรุงเทพฯ',
+    postalCode: '10400',
+    role: 'member',
+    status: 'active',
+    joinedAt: '2026-08-21',
+  },
+  {
+    id: 'mem-2',
+    name: 'พิมชนก ศิริวัฒน์',
+    email: 'pimchanok@mail.com',
+    password: 'password',
+    phone: '089-773-2014',
+    address: '128 หมู่บ้านเดอะปาร์ค ถนนนิมมานเหมินท์ ตำบลสุเทพ เชียงใหม่',
+    postalCode: '50200',
+    role: 'member',
+    status: 'active',
+    joinedAt: '2026-10-05',
+  },
+  {
+    id: 'mem-3',
+    name: 'ธนกร เจริญกิจ',
+    email: 'thanakorn@mail.com',
+    password: 'password',
+    phone: '092-510-3347',
+    address: '88/3 ถนนเจริญนคร แขวงคลองต้นไทร เขตคลองสาน กรุงเทพฯ',
+    postalCode: '10600',
+    role: 'member',
+    status: 'active',
+    joinedAt: '2026-11-18',
+  },
+];
+
+export const INITIAL_PROMOTIONS: Promotion[] = [
+  {
+    id: 'promo-1',
+    code: 'WELCOME10',
+    title: 'ส่วนลดต้อนรับสมาชิกใหม่ 10%',
+    type: 'percentage',
+    value: 10,
+    minSpend: 2000,
+    active: true,
+    expiresAt: '2027-06-30',
+    usedCount: 42,
+  },
+  {
+    id: 'promo-2',
+    code: 'SOLEVA500',
+    title: 'ลดทันที 500 บาท เมื่อช็อปครบ 4,000 บาท',
+    type: 'fixed',
+    value: 500,
+    minSpend: 4000,
+    active: true,
+    expiresAt: '2027-03-31',
+    usedCount: 19,
+  },
+  {
+    id: 'promo-3',
+    code: 'LOOKBOOK15',
+    title: 'ส่วนลดคอลเลกชันเสื้อผ้าและรองเท้า 15%',
+    type: 'percentage',
+    value: 15,
+    minSpend: 6000,
+    active: true,
+    expiresAt: '2027-01-31',
+    usedCount: 8,
+  },
+];
+
+export const INITIAL_ORDERS: Order[] = [
+  {
+    id: 'ord-1',
+    orderNumber: 'SLV-1041',
+    memberId: 'mem-1',
+    memberName: 'ณัฐพงศ์ วรางกูร',
+    memberEmail: 'nattapong@mail.com',
+    shippingPhone: '081-442-8891',
+    shippingAddress: '45/12 ซอยอารีย์ 4 ถนนพหลโยธิน แขวงพญาไท เขตพญาไท กรุงเทพฯ',
+    shippingPostalCode: '10400',
+    items: [
+      {
+        productId: 'prod-2',
+        name: 'Court Classic Low',
+        sku: 'SLV-SNK-002',
+        size: 41,
+        price: 4290,
+        quantity: 1,
+        image: '/src/assets/images/shoe_court_classic_1798423324659.jpg',
+      },
+    ],
+    subtotal: 4290,
+    discount: 500,
+    shippingFee: 0,
+    total: 3790,
+    promoCode: 'SOLEVA500',
+    paymentMethod: 'promptpay',
+    paymentRef: 'PP-20261201-8841',
+    status: 'completed',
+    createdAt: '2026-12-01T10:25:00.000Z',
+  },
+  {
+    id: 'ord-2',
+    orderNumber: 'SLV-1042',
+    memberId: 'mem-2',
+    memberName: 'พิมชนก ศิริวัฒน์',
+    memberEmail: 'pimchanok@mail.com',
+    shippingPhone: '089-773-2014',
+    shippingAddress: '128 หมู่บ้านเดอะปาร์ค ถนนนิมมานเหมินท์ ตำบลสุเทพ เชียงใหม่',
+    shippingPostalCode: '50200',
+    items: [
+      {
+        productId: 'prod-3',
+        name: 'Monolith Chelsea Boot',
+        sku: 'SLV-BOT-003',
+        size: 38,
+        price: 6490,
+        quantity: 1,
+        image: '/src/assets/images/shoe_chelsea_boot_1798423326946.jpg',
+      },
+    ],
+    subtotal: 6490,
+    discount: 649,
+    shippingFee: 0,
+    total: 5841,
+    promoCode: 'WELCOME10',
+    paymentMethod: 'card',
+    paymentRef: 'CARD-4242',
+    status: 'shipped',
+    createdAt: '2026-12-18T14:40:00.000Z',
+  },
+  {
+    id: 'ord-3',
+    orderNumber: 'SLV-1043',
+    memberId: 'mem-3',
+    memberName: 'ธนกร เจริญกิจ',
+    memberEmail: 'thanakorn@mail.com',
+    shippingPhone: '092-510-3347',
+    shippingAddress: '88/3 ถนนเจริญนคร แขวงคลองต้นไทร เขตคลองสาน กรุงเทพฯ',
+    shippingPostalCode: '10600',
+    items: [
+      {
+        productId: 'prod-1',
+        name: 'Aero Runner 01',
+        sku: 'SLV-SNK-001',
+        size: 42,
+        price: 3890,
+        quantity: 1,
+        image: '/src/assets/images/shoe_runner_aero_1798423326196.jpg',
+      },
+    ],
+    subtotal: 3890,
+    discount: 0,
+    shippingFee: 120,
+    total: 4010,
+    paymentMethod: 'cod',
+    status: 'preparing',
+    createdAt: '2026-12-25T09:15:00.000Z',
+  },
+];
+
+export const ORDER_STATUS_LABELS: Record<Order['status'], { label: string; className: string }> = {
+  pending_payment: {
+    label: 'รอชำระเงิน',
+    className: 'text-amber-700',
+  },
+  preparing: {
+    label: 'กำลังจัดเตรียม',
+    className: 'text-blue-700',
+  },
+  shipped: {
+    label: 'จัดส่งแล้ว',
+    className: 'text-zinc-900',
+  },
+  completed: {
+    label: 'สำเร็จ',
+    className: 'text-emerald-700',
+  },
+  cancelled: {
+    label: 'ยกเลิก',
+    className: 'text-red-700',
+  },
+};
+
+export const PAYMENT_METHOD_LABELS: Record<Order['paymentMethod'], string> = {
+  promptpay: 'PromptPay QR',
+  card: 'บัตรเครดิต / เดบิต',
+  transfer: 'โอนเงินผ่านธนาคาร',
+  cod: 'เก็บเงินปลายทาง (COD)',
+};
+
+export function formatTHB(value: number): string {
+  return `฿${Math.round(value).toLocaleString('th-TH')}`;
+}

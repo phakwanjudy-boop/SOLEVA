@@ -1,0 +1,6 @@
+{
+  "name": "SOLEVA",
+  "description": "ร้านรองเท้าและเครื่องแต่งกายสไตล์มินิมอล SOLEVA พร้อมระบบสมาชิก ตะกร้าสินค้า ช่องทางชำระเงิน และระบบจัดการแอดมิน",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
